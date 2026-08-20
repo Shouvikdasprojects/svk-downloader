@@ -33,6 +33,14 @@ export default function Navbar() {
           </div>
 
           <a 
+            href="/docs" 
+            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-400 hover:text-white transition-all flex items-center gap-1 text-xs font-mono font-bold"
+            title="Universal Device Compatibility Docs"
+          >
+            <span>Docs &amp; Guide</span>
+          </a>
+
+          <a 
             href="https://github.com/Shouvikdasprojects" 
             target="_blank" 
             rel="noreferrer"
