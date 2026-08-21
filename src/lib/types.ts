@@ -8,7 +8,9 @@ export interface MediaFormat {
   type: 'video' | 'audio' | 'image';
   filesizeApprox?: string;
   downloadUrl: string;
+  directStreamUrl?: string; // Direct resolved CDN MP4/MP3 stream URL
   hasAudio?: boolean;
+  isMuxed?: boolean; // True if both video and audio are combined inside container
 }
 
 export interface ExtractedMediaInfo {
@@ -24,6 +26,7 @@ export interface ExtractedMediaInfo {
   views?: string;
   formats: MediaFormat[];
   timestamp: number;
+  previewUrl?: string; // Streamable direct video URL for in-app preview
 }
 
 export interface DownloadHistoryItem {

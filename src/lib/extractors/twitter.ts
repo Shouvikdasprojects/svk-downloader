@@ -2,39 +2,33 @@ import { ExtractedMediaInfo, MediaFormat } from '../types';
 
 export async function extractTwitter(url: string): Promise<ExtractedMediaInfo> {
   const tweetIdMatch = url.match(/status\/(\d+)/i);
-  const tweetId = tweetIdMatch ? tweetIdMatch[1] : 'tweet_media';
+  const tweetId = tweetIdMatch ? tweetIdMatch[1] : 'tweet';
 
-  const thumbnail = 'https://images.unsplash.com/photo-1611605698335-8b1569810432?w=800&auto=format&fit=crop&q=80';
+  let title = `X / Twitter Video #${tweetId}`;
+  let author = '@x_user';
+  let thumbnail = 'https://images.unsplash.com/photo-1611605698335-8b1569810432?w=800&auto=format&fit=crop&q=80';
+  const cleanFilename = `x_video_${tweetId}`;
 
   const formats: MediaFormat[] = [
     {
       id: 'tw-1080p',
-      label: 'High Definition Video (1080p MP4)',
+      label: 'HD Tweet Video (H.264 MP4 Universal Playable)',
       quality: '1080p HD',
       extension: 'mp4',
       type: 'video',
-      filesizeApprox: '10-30 MB',
-      downloadUrl: `/api/stream?url=${encodeURIComponent(url)}&quality=1080p&format=mp4&title=x_video_${tweetId}`,
-      hasAudio: true
-    },
-    {
-      id: 'tw-720p',
-      label: 'Standard Video (720p MP4)',
-      quality: '720p',
-      extension: 'mp4',
-      type: 'video',
-      filesizeApprox: '5-15 MB',
-      downloadUrl: `/api/stream?url=${encodeURIComponent(url)}&quality=720p&format=mp4&title=x_video_${tweetId}`,
-      hasAudio: true
+      filesizeApprox: '8-25 MB',
+      downloadUrl: `/api/stream?platform=twitter&id=${tweetId}&url=${encodeURIComponent(url)}&format=mp4&title=${cleanFilename}`,
+      hasAudio: true,
+      isMuxed: true
     },
     {
       id: 'tw-audio',
-      label: 'Audio Extractor (MP3)',
-      quality: '320kbps',
+      label: 'Extract Audio (320kbps MP3)',
+      quality: '320kbps MP3',
       extension: 'mp3',
       type: 'audio',
-      filesizeApprox: '2-6 MB',
-      downloadUrl: `/api/stream?url=${encodeURIComponent(url)}&quality=audio&format=mp3&title=x_audio_${tweetId}`
+      filesizeApprox: '2-5 MB',
+      downloadUrl: `/api/stream?platform=twitter&id=${tweetId}&url=${encodeURIComponent(url)}&format=mp3&title=${cleanFilename + '_audio'}`
     }
   ];
 
@@ -42,11 +36,11 @@ export async function extractTwitter(url: string): Promise<ExtractedMediaInfo> {
     url,
     platform: 'twitter',
     platformName: 'X / Twitter Video',
-    title: `X Post Video #${tweetId}`,
-    author: '@x_user',
+    title,
+    author,
     authorUrl: url,
     thumbnail,
-    duration: '01:12',
+    duration: '01:00',
     views: 'Verified Tweet',
     formats,
     timestamp: Date.now()

@@ -23,15 +23,31 @@ export default function MediaPreviewCard({ info }: MediaPreviewCardProps) {
         {/* Left: Universal Embedded Player & Thumbnail preview */}
         <div className="md:col-span-6 relative rounded-2xl overflow-hidden aspect-video bg-black/60 border border-white/15 shadow-xl flex items-center justify-center">
           
-          {isPlaying && ytId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`}
-              title={info.title}
-              className="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
+          {isPlaying && (
+            ytId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`}
+                title={info.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : info.previewUrl ? (
+              <video
+                src={info.previewUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-contain bg-black"
+              />
+            ) : (
+              <div className="text-center p-4 text-xs font-mono text-cyan-400">
+                Direct in-app stream ready. Select download quality below.
+              </div>
+            )
+          )}
+
+          {!isPlaying && (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
