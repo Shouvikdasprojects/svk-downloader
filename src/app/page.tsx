@@ -133,9 +133,44 @@ export default function Home() {
         </div>
 
         {/* PLATFORM SHOWCASE GRID */}
-        <div className="relative z-10">
+        <div className="mb-14 relative z-10">
           <PlatformGrid />
         </div>
+
+        {/* SEO RICH CONTENT & FEATURES SECTION */}
+        <section className="mt-16 p-6 sm:p-10 rounded-3xl bg-[#090518]/90 border border-white/15 backdrop-blur-2xl shadow-2xl relative z-10 text-left">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-4">
+              The Ultimate Free Online Video &amp; MP3 Downloader
+            </h2>
+            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+              SVK Downloader is engineered for fast, clean, and ad-free media extraction. Whether you need to save a viral <strong>YouTube Short</strong>, download an <strong>Instagram Reel</strong> with clear audio, rip a <strong>TikTok video without watermark</strong>, or archive a <strong>Twitter/X video</strong> in 1080p HD, SVK Downloader delivers high-speed hardware-transcoded files straight to your device.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/10">
+              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                <h3 className="font-bold text-white text-sm mb-1 text-cyan-400">100% Ad-Free &amp; Safe</h3>
+                <p className="text-gray-400 text-xs leading-relaxed">
+                  No popup spam, no dangerous redirect traps, and no malware. Pure direct stream extraction.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                <h3 className="font-bold text-white text-sm mb-1 text-pink-400">Universal H.264 &amp; AAC</h3>
+                <p className="text-gray-400 text-xs leading-relaxed">
+                  Guaranteed playable on Apple iPhone (Camera Roll), Android Gallery, Mac QuickTime, and Windows Media Player.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                <h3 className="font-bold text-white text-sm mb-1 text-emerald-400">Edge-Accelerated Speed</h3>
+                <p className="text-gray-400 text-xs leading-relaxed">
+                  Hosted on Cloudflare Edge global pipelines with sub-50 millisecond response times.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
       </main>
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { resolveDirectStream } from '@/lib/streamResolver';
 
 export const runtime = 'edge';
 
@@ -17,18 +18,29 @@ export async function GET(req: NextRequest) {
     const cleanTitle = rawTitle.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 45) || 'download';
     const filename = `${cleanTitle}.${format}`;
 
-    // Standard MIME types for iOS, Android, Mac, Windows
-    let contentType = 'video/mp4';
-    if (format === 'mp3') contentType = 'audio/mpeg';
-    else if (format === 'm4a') contentType = 'audio/mp4';
-    else if (format === 'jpg' || format === 'jpeg') contentType = 'image/jpeg';
-    else if (format === 'png') contentType = 'image/png';
-    else if (format === 'webm') contentType = 'video/webm';
+    // Target CDN Stream URL
+    let targetStreamUrl = directUrl;
 
-    // 1. If direct CDN stream URL is provided (e.g. TikTok, direct MP4/MP3, Image)
-    if (directUrl && (directUrl.startsWith('http://') || directUrl.startsWith('https://'))) {
+    // If directUrl was not passed, resolve from platform/url
+    if (!targetStreamUrl && (mediaUrl || videoId || platform)) {
+      const resolved = await resolveDirectStream({
+        platform: platform || undefined,
+        url: mediaUrl || undefined,
+        id: videoId || undefined,
+        shortcode: shortcode || undefined,
+        quality,
+        format
+      });
+
+      if (resolved && resolved.streamUrl) {
+        targetStreamUrl = resolved.streamUrl;
+      }
+    }
+
+    // 1. If we have a verified direct CDN stream URL
+    if (targetStreamUrl && (targetStreamUrl.startsWith('http://') || targetStreamUrl.startsWith('https://'))) {
       try {
-        const upstream = await fetch(directUrl, {
+        const upstream = await fetch(targetStreamUrl, {
           headers: {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept': '*/*',
@@ -40,8 +52,21 @@ export async function GET(req: NextRequest) {
         if (!upstream.ok) {
           return NextResponse.json({
             error: `Upstream media server returned status ${upstream.status}`,
-            directUrl
+            targetStreamUrl
           }, { status: 502 });
+        }
+
+        let contentType = 'video/mp4';
+        if (format === 'mp3') contentType = 'audio/mpeg';
+        else if (format === 'm4a') contentType = 'audio/mp4';
+        else if (format === 'jpg' || format === 'jpeg') contentType = 'image/jpeg';
+        else if (format === 'png') contentType = 'image/png';
+        else if (format === 'webm') contentType = 'video/webm';
+
+        // Check if upstream returned a specific content type
+        const upstreamType = upstream.headers.get('content-type');
+        if (upstreamType && !upstreamType.includes('text/html') && !upstreamType.includes('application/json')) {
+          contentType = upstreamType;
         }
 
         const headers = new Headers();
@@ -65,48 +90,17 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 2. TikTok resolution & streaming
-    if (platform === 'tiktok' || (mediaUrl && mediaUrl.includes('tiktok.com'))) {
-      const targetUrl = mediaUrl || '';
-      try {
-        const tikRes = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(targetUrl)}`, {
-          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
-          signal: AbortSignal.timeout(10000)
-        });
-        if (tikRes.ok) {
-          const tikData = await tikRes.json();
-          if (tikData.code === 0 && tikData.data) {
-            const streamTarget = format === 'mp3' ? tikData.data.music : tikData.data.play;
-            if (streamTarget) {
-              const streamRes = await fetch(streamTarget, {
-                headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
-                signal: AbortSignal.timeout(25000)
-              });
-              if (streamRes.ok) {
-                const headers = new Headers();
-                headers.set('Content-Type', contentType);
-                headers.set('Content-Disposition', `attachment; filename="${filename}"`);
-                headers.set('Accept-Ranges', 'bytes');
-                const len = streamRes.headers.get('content-length');
-                if (len) headers.set('Content-Length', len);
-
-                return new NextResponse(streamRes.body, { status: 200, headers });
-              }
-            }
-          }
-        }
-      } catch (e: any) {
-        console.error('TikTok stream pipeline error:', e);
-      }
-    }
-
-    // 3. Fallback: If mediaUrl is a direct media file
+    // 2. Direct Media File fallback (e.g. direct mp4/mp3 on web)
     if (mediaUrl && (mediaUrl.endsWith('.mp4') || mediaUrl.endsWith('.mp3') || mediaUrl.endsWith('.jpg') || mediaUrl.endsWith('.png'))) {
       const directStream = await fetch(mediaUrl, {
         headers: { 'User-Agent': 'Mozilla/5.0' },
         signal: AbortSignal.timeout(20000)
       });
       if (directStream.ok) {
+        let contentType = 'video/mp4';
+        if (format === 'mp3') contentType = 'audio/mpeg';
+        else if (format === 'jpg') contentType = 'image/jpeg';
+
         const headers = new Headers();
         headers.set('Content-Type', contentType);
         headers.set('Content-Disposition', `attachment; filename="${filename}"`);
@@ -118,10 +112,11 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    // Return clear 404/502 JSON error (so client does NOT trigger a corrupt file download)
     return NextResponse.json({
-      error: 'Media stream could not be piped directly. Please ensure the link is public and accessible.',
+      error: 'Direct media stream could not be reached from provider at this moment. Please verify the URL or try 720p / MP3 format.',
       platform: platform || 'unknown'
-    }, { status: 400 });
+    }, { status: 404 });
 
   } catch (error: any) {
     console.error('Stream handler error:', error);

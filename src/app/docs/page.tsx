@@ -17,12 +17,16 @@ import {
   Zap,
   Layers,
   Terminal,
-  ExternalLink
+  ExternalLink,
+  BookOpen
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Documentation & Universal Device Guide | SVK Downloader',
-  description: 'Complete device playback guide, format specifications, and instructions for playing downloaded MP4 and MP3 files on Android, iPhone, Mac, and Windows.',
+  title: 'How-To Guide & Device Documentation',
+  description: 'Step-by-step instructions on how to download YouTube videos, Instagram Reels, TikTok without watermark, and extract 320kbps MP3 audio on iPhone, Android, Mac, and Windows PC.',
+  alternates: {
+    canonical: 'https://svk-downloader.pages.dev/docs'
+  }
 };
 
 export default function DocsPage() {
@@ -50,18 +54,91 @@ export default function DocsPage() {
         {/* Header */}
         <div className="mb-14 relative z-10">
           <span className="text-xs font-mono font-bold text-primary tracking-widest uppercase flex items-center gap-1.5 mb-2">
-            <Zap size={14} /> USER GUIDE &amp; FORMAT SPECIFICATIONS
+            <Zap size={14} /> HOW-TO GUIDES &amp; USER DOCUMENTATION
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-            Universal Device Playback &amp; <br />
-            <span className="gradient-text-primary">SVK Downloader Documentation</span>
+            How to Download Videos &amp; Audio <br />
+            <span className="gradient-text-primary">Complete Device Playback Guide</span>
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-2xl mt-3 leading-relaxed">
-            Everything you need to know about video formats, audio codecs, mobile camera roll saves, and troubleshooting media players across Android, Apple iOS, Mac, and Windows.
+            Step-by-step instructions for downloading and playing YouTube 1080p/720p videos, Instagram Reels, TikTok without watermark, and extracting high-bitrate 320kbps MP3s across iOS, Android, macOS, and Windows.
           </p>
         </div>
 
-        {/* SECTION 1: DEVICE COMPATIBILITY MATRIX */}
+        {/* SECTION 1: HOW TO GUIDES */}
+        <section className="mb-14 relative z-10">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#090518]/90 border border-white/15 backdrop-blur-2xl shadow-2xl">
+            <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+              <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <BookOpen size={20} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-white">Step-by-Step Download Guides</h2>
+                <p className="text-xs text-gray-400 font-mono">Simple tutorials for all supported platforms</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+              
+              {/* YouTube Guide */}
+              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/8 flex flex-col gap-3">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <FileVideo size={16} className="text-red-400" />
+                  How to Download YouTube Videos to MP4
+                </h3>
+                <ol className="text-xs text-gray-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+                  <li>Open YouTube and copy the link of the video or Short.</li>
+                  <li>Paste the URL into the input bar on SVK Downloader.</li>
+                  <li>Click <strong>&quot;Extract Media&quot;</strong> and preview the video in the player.</li>
+                  <li>Under the Video tab, select <strong>720p HD</strong> or <strong>1080p Full HD</strong> and click <strong>Download</strong>.</li>
+                </ol>
+              </div>
+
+              {/* TikTok Guide */}
+              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/8 flex flex-col gap-3">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Sparkles size={16} className="text-pink-400" />
+                  How to Download TikTok Without Watermark
+                </h3>
+                <ol className="text-xs text-gray-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+                  <li>In the TikTok app, tap <strong>Share</strong> and then <strong>&quot;Copy Link&quot;</strong>.</li>
+                  <li>Paste the link into SVK Downloader.</li>
+                  <li>Click <strong>&quot;Extract Media&quot;</strong>.</li>
+                  <li>Select <strong>&quot;No-Watermark Clean HD (MP4)&quot;</strong> to save the original high-definition video directly to your phone gallery.</li>
+                </ol>
+              </div>
+
+              {/* Instagram Reels Guide */}
+              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/8 flex flex-col gap-3">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <FileVideo size={16} className="text-purple-400" />
+                  How to Download Instagram Reels with Audio
+                </h3>
+                <ol className="text-xs text-gray-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+                  <li>On Instagram, tap the three dots on the Reel and select <strong>&quot;Copy link&quot;</strong>.</li>
+                  <li>Paste the URL into SVK Downloader and extract.</li>
+                  <li>Download the 1080p MP4 file with synced original audio or choose the <strong>320kbps MP3</strong> tab to extract only the sound.</li>
+                </ol>
+              </div>
+
+              {/* Audio MP3 Guide */}
+              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/8 flex flex-col gap-3">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <FileAudio size={16} className="text-secondary" />
+                  How to Convert &amp; Extract 320kbps MP3 Audio
+                </h3>
+                <ol className="text-xs text-gray-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+                  <li>Paste any supported video link (YouTube, TikTok, Instagram, Twitter).</li>
+                  <li>Switch to the <strong>Audio (MP3)</strong> tab in the format selector.</li>
+                  <li>Click <strong>Download</strong> to get a crystal-clear 320kbps MP3 track compatible with Apple Music, Spotify local files, and car audio players.</li>
+                </ol>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: DEVICE COMPATIBILITY MATRIX */}
         <section className="mb-14 relative z-10">
           <div className="p-6 sm:p-8 rounded-3xl bg-[#090518]/90 border border-white/15 backdrop-blur-2xl shadow-2xl">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
@@ -130,7 +207,7 @@ export default function DocsPage() {
           </div>
         </section>
 
-        {/* SECTION 2: FORMAT SPECIFICATIONS */}
+        {/* SECTION 3: FORMAT SPECIFICATIONS */}
         <section className="mb-14 relative z-10">
           <div className="p-6 sm:p-8 rounded-3xl bg-[#090518]/90 border border-white/15 backdrop-blur-2xl shadow-2xl">
             <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
@@ -171,13 +248,6 @@ export default function DocsPage() {
                     <td className="py-3 px-4 text-emerald-400">All Music Players</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-4 font-bold text-white">Apple Audio</td>
-                    <td className="py-3 px-4 text-secondary">.m4a</td>
-                    <td className="py-3 px-4 text-gray-500">N/A</td>
-                    <td className="py-3 px-4">AAC-LC 256kbps</td>
-                    <td className="py-3 px-4 text-cyan-400">Apple Native / Modern Players</td>
-                  </tr>
-                  <tr>
                     <td className="py-3 px-4 font-bold text-white">Cover Art</td>
                     <td className="py-3 px-4 text-yellow-400">.jpg</td>
                     <td className="py-3 px-4">sRGB Bitmap</td>
@@ -190,15 +260,24 @@ export default function DocsPage() {
           </div>
         </section>
 
-        {/* SECTION 3: FREQUENTLY ASKED QUESTIONS */}
+        {/* SECTION 4: FREQUENTLY ASKED QUESTIONS */}
         <section className="relative z-10">
           <div className="p-6 sm:p-8 rounded-3xl bg-[#090518]/90 border border-white/15 backdrop-blur-2xl shadow-2xl">
             <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <HelpCircle size={18} className="text-primary" /> Troubleshooting &amp; FAQ
+              <HelpCircle size={18} className="text-primary" /> Frequently Asked Questions (FAQ)
             </h2>
 
             <div className="flex flex-col gap-4 text-xs leading-relaxed">
               
+              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                <h3 className="font-bold text-white text-sm mb-1">
+                  Q: Is SVK Downloader completely free and ad-free?
+                </h3>
+                <p className="text-gray-400">
+                  Yes! SVK Downloader is 100% free to use with zero pop-up advertisements, zero malware redirects, and zero subscription paywalls.
+                </p>
+              </div>
+
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
                 <h3 className="font-bold text-white text-sm mb-1">
                   Q: Why did my video open in a new tab instead of downloading directly?
@@ -214,15 +293,6 @@ export default function DocsPage() {
                 </h3>
                 <p className="text-gray-400">
                   No. SVK Downloader operates on a serverless stream architecture deployed to Cloudflare Edge. Media is streamed directly from source pipelines to your browser buffer with zero permanent server-side logging.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-                <h3 className="font-bold text-white text-sm mb-1">
-                  Q: How do I play 320kbps MP3 audio on iPhone?
-                </h3>
-                <p className="text-gray-400">
-                  Once downloaded, tap the file in your Safari downloads manager. You can play it immediately with the native iOS Audio Player, or share it into Apple Music / GarageBand / VLC for offline listening.
                 </p>
               </div>
 
