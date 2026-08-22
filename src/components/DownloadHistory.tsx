@@ -14,23 +14,23 @@ export default function DownloadHistory({ history, onClear, onSelect }: Download
   if (!history || history.length === 0) return null;
 
   return (
-    <div className="p-6 rounded-3xl bg-[#090518]/70 border border-white/10 backdrop-blur-xl shadow-xl text-left">
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
+    <div className="p-6 rounded-3xl bg-[#141328] border-2 border-slate-700/80 shadow-xl text-left">
+      <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-700">
         <div className="flex items-center gap-2">
-          <History size={16} className="text-primary" />
-          <h4 className="text-sm font-bold text-white font-mono">Recent Extraction Session</h4>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-gray-400">
+          <History size={18} className="text-[#00f0ff]" />
+          <h4 className="text-sm font-extrabold text-white font-mono">Recent Extraction Session</h4>
+          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 font-bold">
             {history.length}
           </span>
         </div>
 
         <button
           onClick={onClear}
-          className="text-xs font-mono text-gray-500 hover:text-red-400 flex items-center gap-1 transition-colors cursor-pointer"
+          className="text-xs font-mono text-slate-400 hover:text-red-400 flex items-center gap-1.5 transition-colors cursor-pointer"
           title="Clear Session History"
         >
-          <Trash2 size={12} />
-          <span>Clear</span>
+          <Trash2 size={13} />
+          <span>Clear History</span>
         </button>
       </div>
 
@@ -39,24 +39,24 @@ export default function DownloadHistory({ history, onClear, onSelect }: Download
           <div
             key={item.id}
             onClick={() => onSelect(item.url)}
-            className="p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/40 transition-all flex items-center gap-3 cursor-pointer group"
+            className="p-3.5 rounded-2xl bg-[#1c1b36] border border-slate-700 hover:border-[#00f0ff] transition-all flex items-center gap-3 cursor-pointer group shadow-sm"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={item.thumbnail}
               alt={item.title}
-              className="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-900 border border-white/10"
+              className="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-900 border border-slate-700"
             />
             <div className="min-w-0 flex-1">
-              <span className="text-xs font-bold text-white block truncate group-hover:text-primary transition-colors">
+              <span className="text-xs font-bold text-white block truncate group-hover:text-[#00f0ff] transition-colors">
                 {item.title}
               </span>
-              <div className="flex items-center justify-between text-[10px] font-mono text-gray-400 mt-1">
-                <span className="text-cyan-400">{item.formatSelected}</span>
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-1">
+                <span className="text-cyan-300 font-bold">{item.formatSelected}</span>
                 <span>{item.downloadDate}</span>
               </div>
             </div>
-            <ArrowUpRight size={14} className="text-gray-500 group-hover:text-primary shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight size={16} className="text-slate-400 group-hover:text-[#00f0ff] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         ))}
       </div>
